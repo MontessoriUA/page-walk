@@ -1,0 +1,22 @@
+const K = require('./kletki.js'), son = ms => new Promise(r => setTimeout(r, ms)), [ID, ADR] = process.argv.slice(2), A = ADR.split(/[,;]/)[0], PORT = process.env.MC_BS_PORT || 8888, B = 'http://127.0.0.1:' + PORT, RAZ = +(process.env.MC_RAZ || 3), TOL = process.env.MC_SLUCHAI;
+(async () => { const r = process.env.MC_HUB ? await require('./razminka.js')(K[ID], 'mesto', PORT) : await require('./ruki_pw.js')(K[ID], { met: 'mesto', nazv: ID }); console.log(ID, r.versija);
+  const gde = () => r.js(() => ({ y: Math.round(scrollY), vv: Math.round(visualViewport.pageTop - scrollY), w: innerWidth, h: innerHeight, H: document.documentElement.scrollHeight, mc: String(sessionStorage.getItem('mcPlace')).split(' ')[0], sr: history.scrollRestoration, st: history.state ? history.state.mcWin || 'есть' : 'нет', dl: history.length }));
+  const gotova = async () => { for (let i = 0; i < 160; i++) { if (await r.js(() => document.readyState === 'complete' && !!window.__P && !!window.jQuery).catch(() => false)) return; await son(150); } };
+  const foto = async () => { const t = await r.js(async () => { const i = __P.cel('foto'); if (i < 0) return null; await __P.podvesti(i, .3); return __P.tochka(i); }); if (!t || !t.x) { console.log('     фото не нажать', t && t.net); return false; } await r.nazhat(t.x, t.y); return r.js(() => __P.zhdat(() => __P.okna().length, 7500)); };
+  const zakryt = async () => { await r.js(() => { const b = __P.krestik(__P.okna().pop()); if (b) b.click(); }); await r.js(() => __P.zhdat(() => !__P.okna().length, 6000)); };
+  const palec = async () => { const o = await r.js(() => __P.O()); await r.palec(o.vw / 2, o.vh * .7, o.vw / 2, o.vh * .35); }, kuda = () => r.js(() => { scrollTo({ top: Math.round(document.documentElement.scrollHeight * .4), behavior: 'instant' }); return Math.round(document.documentElement.scrollHeight * .4); });
+  const povorot = async pauza => { await r.js(() => scrollTo({ top: 600, behavior: 'instant' })); await r.povernut(!K[ID].lezha); await gotova(); await foto(); await son(500); await zakryt(); await son(700); await foto(); await r.povernut(!!K[ID].lezha); await zakryt(); if (pauza) await son(pauza); };
+  const SL = {
+    'как в проверке': async () => { await povorot(0); const k = await kuda(); await son(400); const d = await gde(); await palec(); return [k, d.y]; },
+    'поворот и пауза 4 с': async () => { await povorot(4000); const k = await kuda(); await son(400); const d = await gde(); await palec(); return [k, d.y]; },
+    'поворот, листает только палец': async () => { await povorot(0); await palec(); await son(900); const d = await gde(); await palec(); return ['—', d.y]; },
+    'без поворота': async () => { await r.js(() => scrollTo({ top: 600, behavior: 'instant' })); await foto(); await zakryt(); const k = await kuda(); await son(400); const d = await gde(); await palec(); return [k, d.y]; },
+  };
+  for (const [n, f] of Object.entries(SL)) { if (TOL && !n.startsWith(TOL)) continue; for (let q = 1; q <= RAZ; q++) try {
+    await r.otkryt(B + '/__kontrol?biblioteka'); await son(500); await r.js(() => { sessionStorage.clear(); sessionStorage.setItem('__M1', '1'); }); await r.otkryt(B + A); await gotova(); await son(900);
+    const [k, do1] = await f(); await son(1300); const a = await gde(); await son(700); const b = await gde(); await r.js(() => { window.__prezhnjaja = 1; }); await r.obnovit(); for (let i = 0; i < 60 && await r.js(() => !!window.__prezhnjaja).catch(() => true); i++) await son(150);
+    const c = await gde().catch(() => ({})); await gotova(); const P = []; for (const p of [0, 300, 600, 900, 1500]) { await son(p); P.push((await gde()).y); } const e = await gde();
+    console.log(`${Math.abs(e.y - b.y) > b.h * .5 ? 'УЕХАЛА' : 'на месте'} | ${n}, ${q}: поставили ${k}, через 0,4 с ${do1}, после пальца ${a.y} и ${b.y} | сайт запомнил ${c.mc}, сразу ${c.y}, после загрузки ${P.join(' ')} | высота ${b.H} → ${e.H}, окно ${e.w}×${e.h}, запись ${b.st} → ${e.st}, длина ${b.dl} → ${e.dl}`);
+    if (Math.abs(e.y - b.y) > b.h * .5 || q === 1) { const z = await r.js(() => JSON.parse(sessionStorage.getItem('__H') || '[]')); for (const x of z.slice(-46)) console.log('        ', x.slice(0, -1).join(' ').slice(0, 150)); }
+  } catch (e) { console.log(`СБОЙ | ${n}, ${q}:`, e.message.slice(0, 160)); } }
+  await r.zakryt(true, 'ok').catch(() => 0); process.exit(0); })().catch(e => { console.log('СБОЙ', e.message); process.exit(1); });
