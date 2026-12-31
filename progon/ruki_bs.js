@@ -23,7 +23,7 @@ module.exports = async function (k, { met, nazv }) {
     await nazh(X, Y); await son(150); const p = await js(() => { const v = window.__K, d = document.getElementById('mc-list'); if (d) d.remove(); return v; }); if (!STARO) await son(700); if (!p) throw new Error('палец не попал на страницу'); KAL[kl] = { x: X - p[0] + o.vl, y: Y - p[1] + o.vt }; return S0(KAL[kl]);
   }
   return {
-    medl: SVOJ ? 3 : 1, vid: 'bs', ios, mac, and, tel: !mac, palecNast: !mac, id: s, otkryto: Date.now() - t0, ssylka: SVOJ ? null : 'https://automate.browserstack.com/dashboard/v2/sessions/' + s, versija: cap.platformVersion || cap.os_version || k.os, brVersija: cap.browserVersion || cap.version || '', js, wd: (m, p, b) => wd(m, S + p, b),
+    medl: SVOJ ? 3 : 2, vid: 'bs', ios, mac, and, tel: !mac, palecNast: !mac, id: s, otkryto: Date.now() - t0, ssylka: SVOJ ? null : 'https://automate.browserstack.com/dashboard/v2/sessions/' + s, versija: cap.platformVersion || cap.os_version || k.os, brVersija: cap.browserVersion || cap.version || '', js, wd: (m, p, b) => wd(m, S + p, b),
     otkryt: async u => { await wd('POST', S + '/url', { url: u }); }, nazad: () => wd('POST', S + '/back', {}), obnovit: () => wd('POST', S + '/refresh', {}), gde: () => wd('GET', S + '/url'),
     zabyt: () => { for (const z of Object.keys(KAL)) delete KAL[z]; },
     nazhat: async (x, y) => { const d = await kalibr(); await nazh(x + d.x, y + d.y); },
