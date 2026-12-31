@@ -44,5 +44,6 @@ module.exports = function () {
       forma: d ? { est: !!d.querySelector('form'), polej: VH('input:not([type=hidden]),textarea,select', d).length } : null }; };
   const zhdat = async (f, ms) => { const t = performance.now(); for (;;) { const v = f(); if (v) return Math.round(performance.now() - t) || 1; if (performance.now() - t > ms) return 0; await son(60); } };
   const doshlo = () => { let n = T.length; for (const f of q('iframe')) try { n += (f.contentWindow.__T || []).length; } catch (e) { } return n; };
-  window.__P = { doshlo, E, T, R, O, N, C, son, q, vis, vOkne, ima, tochka, podvesti, pokoj, okna, gruzit, menju, krestik, lenty, chat, oknoSejchas, zhdat, zakrep, cel: (k, a) => { let e = null; try { e = C[k](a); } catch (x) { e = null; } return N(e || null); }, zvat: null };
+  const mimo = () => { const s = SOB.map(x => x.split(' ')), k = s.filter(x => x[1] === 'click').pop(), t = k && s.filter(x => x[1] === 'touchstart' && +x[0] <= +k[0]).pop(); if (!t || !k || +k[0] - +t[0] > 1500) return 0; const [a, b] = t[2].split(','), [c, d] = k[2].split(','); return Math.round(Math.hypot(a - c, b - d)); };
+  window.__P = { doshlo, mimo, E, T, R, O, N, C, son, q, vis, vOkne, ima, tochka, podvesti, pokoj, okna, gruzit, menju, krestik, lenty, chat, oknoSejchas, zhdat, zakrep, cel: (k, a) => { let e = null; try { e = C[k](a); } catch (x) { e = null; } return N(e || null); }, zvat: null };
 };
