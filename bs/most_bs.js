@@ -1,11 +1,13 @@
 const http = require('http'), zlib = require('zlib'), path = require('path'), fs = require('fs'), crypto = require('crypto');
-const PAPKA = process.env.MC_PAPKA || '', KOP = process.env.MC_KOPIYA || 'http://127.0.0.1:9560', PORT = +(process.env.MC_BS_PORT || 8888), K = new URL(KOP), ZAP = process.env.MC_ZAPIS || '';
+const PAPKA = process.env.MC_PAPKA || '', OTK = PAPKA && fs.existsSync(path.join(PAPKA, 'otkuda.txt')) ? fs.readFileSync(path.join(PAPKA, 'otkuda.txt'), 'utf8').trim() : '',   // адрес, с которого записана копия: на странице он стоит в ссылках на стили и сценарии, его и подменяем
+  KOP = OTK || process.env.MC_KOPIYA || 'http://127.0.0.1:9560', PORT = +(process.env.MC_BS_PORT || 8888), K = new URL(KOP), ZAP = process.env.MC_ZAPIS || '';
 const CSP = "default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'";
 const TEKST = /text\/|json|javascript|xml/, zam = (s, sv) => s.split(KOP).join(sv).split(KOP.replace(/\//g, '\\/')).join(sv.replace(/\//g, '\\/')).split(encodeURIComponent(KOP)).join(encodeURIComponent(sv));
 const vstavka = () => { const o = []; for (const [f, k] of [['../v_stranice.js', 'zhurnal'], ['../progon/biblioteka.js', '']]) { const p = path.join(__dirname, f); delete require.cache[require.resolve(p)]; const m = require(p); o.push('(' + (k ? m[k] : m) + ')();'); } return '<meta name="google" content="notranslate"><script>' + o.join('\n').replace(/<\/script/gi, '<\\/script') + '</script>'; };
 const net = new Map(), schet = { zaprosov: 0, zakryto: 0 }, INDEX = PAPKA ? JSON.parse(fs.readFileSync(path.join(PAPKA, 'index.json'), 'utf8')) : {}, bezVersii = u => u.replace(/\?.*/, '');
 const PO_PUTI = {}; for (const [u, x] of Object.entries(INDEX)) if (!TEKST.test(x.t) || /\.(css|js|svg)$/.test(bezVersii(u))) PO_PUTI[bezVersii(u)] = x;
-if (ZAP) fs.mkdirSync(ZAP, { recursive: true });
+if (ZAP) { fs.mkdirSync(ZAP, { recursive: true }); fs.writeFileSync(path.join(ZAP, 'otkuda.txt'), KOP); }
+if (PAPKA && !OTK) { console.log('СТОП: в копии нет otkuda.txt — неизвестно, с какого адреса она записана'); process.exit(1); }
 let pisat = null; const zapomnit = (u, st, h, b) => { if (!ZAP || INDEX[u] || st >= 400) return; const f = crypto.createHash('sha1').update(u).digest('hex').slice(0, 20); fs.writeFileSync(path.join(ZAP, f), b); INDEX[u] = { st, t: h['content-type'] || '', ...(h.location ? { l: h.location } : {}), f }; clearTimeout(pisat); pisat = setTimeout(() => fs.writeFileSync(path.join(ZAP, 'index.json'), JSON.stringify(INDEX)), 300); };
 const verh = (q, h, telo) => new Promise((ok, no) => { const r = http.request({ host: K.hostname, port: K.port, method: q.method, path: q.url, headers: h }, ok); r.on('error', no); if (telo) q.pipe(r); else r.end(); });
 const sobrat = a => new Promise(ok => { const c = []; a.on('data', d => c.push(d)); a.on('end', () => ok(Buffer.concat(c))); });
