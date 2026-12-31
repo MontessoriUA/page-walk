@@ -1,5 +1,5 @@
 const K = require('./kletki.js'), son = ms => new Promise(r => setTimeout(r, ms)), [ID, ADR] = process.argv.slice(2), B = 'http://127.0.0.1:' + (process.env.MC_BS_PORT || 8888), [DO, A] = ADR.split(',');
-(async () => { const r = await require('./ruki_bs.js')(K[ID], { met: 'istorija', nazv: ID }); console.log(ID, r.versija, r.brVersija);
+(async () => { const r = await require(process.env.MC_HUB || process.env.MC_BS ? './ruki_bs.js' : './ruki_pw.js')(K[ID], { met: 'istorija', nazv: ID }); console.log(ID, r.versija, r.brVersija);
   const gde = () => r.js(() => ({ p: location.pathname, dlina: history.length, okno: (history.state && history.state.mcWin) || '', mcLen: (history.state && history.state.mcLen) || 0, y: Math.round(scrollY), vhod: (performance.getEntriesByType('navigation')[0] || {}).type, ms: Math.round(performance.now()), gotova: document.readyState }));
   const pokaz = async t => console.log('   ', t.padEnd(26), JSON.stringify(await gde().catch(e => e.message.slice(0, 80))));
   const zhurnal = async () => { const z = await r.js(() => { const v = sessionStorage.getItem('__H') || '[]'; sessionStorage.removeItem('__H'); return JSON.parse(v); }); for (const x of z) console.log('       ', x.join(' ').slice(0, 170)); };
