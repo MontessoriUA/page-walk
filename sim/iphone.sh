@@ -3,7 +3,7 @@ set -e
 read RT VER TIP <<< "$(python3 - <<'PY'
 import json, os, subprocess
 j = lambda *a: json.loads(subprocess.check_output(['xcrun', 'simctl', 'list', *a, '-j']))
-v = os.environ['OSV']; r = [x for x in j('runtimes')['runtimes'] if x.get('isAvailable') and '.iOS-' in x['identifier'] and (x['version'] == v or x['version'].startswith(v + '.'))]
+v = os.environ['OSV']; r = [x for x in j('runtimes')['runtimes'] if x.get('isAvailable') and '.iOS-' in x['identifier'] and (x['version'] == v or x['version'].startswith(v + '.')) and any(d['name'] == os.environ['TYPE'] for d in x.get('supportedDeviceTypes', []))]   # наборов одной версии бывает два, и не каждый умеет эту модель
 r.sort(key=lambda x: [int(n) for n in x['version'].split('.')]); t = [d['identifier'] for d in j('devicetypes')['devicetypes'] if d['name'] == os.environ['TYPE']]
 print(r[-1]['identifier'], r[-1]['version'], t[0])
 PY
