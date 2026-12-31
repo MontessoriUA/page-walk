@@ -37,8 +37,8 @@ jobs:
         if: matrix.c.type != 'mac'
         run: |
           mkdir -p logs && npm install -g appium > logs/npm.log 2>&1 && appium driver install xcuitest >> logs/npm.log 2>&1
-          (appium driver run xcuitest download-wda-sim --platform=ios --outdir="$RUNNER_TEMP/wda" > logs/wda.log 2>&1 || true)
-          APP=$(find "$RUNNER_TEMP/wda" -name "WebDriverAgentRunner-Runner.app" -maxdepth 4 2>/dev/null | head -1); echo "wda: ${APP:+ready}"; [ -n "$APP" ] && echo "MC_WDA=$APP" >> "$GITHUB_ENV" || true
+          (appium driver run xcuitest download-wda -- --kind=sim --platform=ios --outdir="$RUNNER_TEMP/wda" > logs/wda.log 2>&1 || true)
+          APP=$(find "$RUNNER_TEMP/wda" -maxdepth 5 -name "WebDriverAgentRunner-Runner.app" 2>/dev/null | head -1); echo "wda: ${APP:+ready}"; [ -n "$APP" ] && echo "MC_WDA=$APP" >> "$GITHUB_ENV" || true
           nohup appium --port 4723 --log-level info > logs/appium.log 2>&1 &
       - name: Simulator
         if: matrix.c.type != 'mac'
