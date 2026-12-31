@@ -25,7 +25,7 @@ module.exports = function () {
   const menju = () => VH('#io-header-modal,.n-menu,[id*=menu][role=dialog]').filter(e => { const r = R(e), p = cs(e).position; return /fixed|absolute/.test(p) && r.width > innerWidth * .4 && r.height > innerHeight * .4 && vOkne(e); })[0] || null;
   const krestik = k => k ? VH('button,[role=button],a', k).find(e => ZAKR.test(e.getAttribute('aria-label') || '') || /(^|[\s_-])close/i.test(String(e.className.baseVal === undefined ? e.className : '')) || /^[×✕✖]$/.test(e.textContent.trim())) || null : null;
   const zakrep = e => { for (let p = e; p && p !== document.body; p = vverh(p)) if (cs(p).position === 'fixed') return p; return null; };
-  const GL = /записа|заказать|купить|оплат|замов|купити|сплат|enrol|sign up|book|buy|order|\bpay\b|get started/i;
+  const GL = /записа|заказать|купить|оплат|замов|купити|сплат|enrol|sign up|\bbook\b|buy|order|\bpay\b|get started/i;
   const C = {
     menju: () => VH('.io-header__open-menu-btn,.n-hdr__burger,header [aria-controls*=menu],header button[aria-label*="меню" i],header button[aria-label*="menu" i],.io-header__burger').find(e => vOkne(e) && !ZAKR.test(e.getAttribute('aria-label') || '')),
     zakryt_menju: () => krestik(menju()), v_menju: () => VH('button[aria-expanded]', menju() || document.createElement('i')).filter(vOkne).find(e => !/lang|currency/.test(e.className)),
