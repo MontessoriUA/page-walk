@@ -1,5 +1,6 @@
 const K = require('./kletki.js'), son = ms => new Promise(r => setTimeout(r, ms)), [ID, ADR] = process.argv.slice(2), A = ADR.split(',').pop(), B = 'http://127.0.0.1:' + (process.env.MC_BS_PORT || 8888), RAZ = +(process.env.MC_RAZ || 12);
 (async () => { const r = await require(process.env.MC_HUB || process.env.MC_BS ? './ruki_bs.js' : './ruki_pw.js')(K[ID] || K.m1440s, { met: 'nazhatija', nazv: ID }); console.log(ID, r.versija, r.brVersija);
+  if (process.env.MC_HUB) { await r.otkryt(B + '/__kontrol?knopka'); await son(1500); const R = []; for (let n = 0; n < RAZ; n++) { const a = await r.js(() => [window.__n, innerWidth]); await r.nazhat(a[1] - 37, 29); await son(1200); R.push(await r.js(() => window.__n) > a[0] ? 1 : 0); } console.log('пустая страница', R.join('')); }
   await r.otkryt(B + A); for (let i = 0; i < 100; i++) { if (await r.js(() => document.readyState === 'complete' && !!window.__P).catch(() => false)) break; await son(400); } await son(1500);
   const pusto = () => r.js(() => { window.__S.length = 0; }), videla = () => r.js(() => window.__S.slice(0, 14).join('; '));
   const okno = { menju: 'menju', otzyv: 'otzyv', foto: 'foto' };
