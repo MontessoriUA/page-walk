@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 45
     env:
       CELL: ${{ matrix.c.id }}
+      CELLS: ${{ matrix.c.cells || matrix.c.id }}
       TYPE: ${{ matrix.c.type }}
       OSV: ${{ matrix.c.os }}
       COPY: ${{ inputs.copy }}
@@ -46,12 +47,12 @@ jobs:
       - name: Safari and Chrome on this Mac
         if: matrix.c.type == 'mac'
         run: |
-          mkdir -p logs && sudo safaridriver --enable && (nohup safaridriver -p 4444 > logs/safari.log 2>&1 &) ; (nohup chromedriver --port=4445 > logs/chrome.log 2>&1 &) ; sleep 2
+          mkdir -p logs && sudo safaridriver --enable && (nohup safaridriver -p 4444 > logs/safari.log 2>&1 &) ; (nohup "$CHROMEWEBDRIVER/chromedriver" --port=4445 > logs/chrome.log 2>&1 &) ; sleep 2
       - name: Walk
         run: |
           mkdir -p out logs; (MC_PAPKA="$PWD/copy" MC_BS_PORT=8888 nohup node bs/most_bs.js > logs/most.log 2>&1 &); sleep 2
-          export MC_OUT="$PWD/out"; if [ "$TYPE" = mac ]; then case "$CELL" in *c) export MC_HUB=http://127.0.0.1:4445;; *) export MC_HUB=http://127.0.0.1:4444;; esac; else export MC_HUB=http://127.0.0.1:4723; fi
-          node progon/progon.js "$CELL" "$PAGES" "kletki=$CELL" $OPTS > logs/walk.log 2>&1 || true
+          export MC_OUT="$PWD/out" MC_HUB=1
+          node progon/progon.js "$CELL" "$PAGES" "kletki=$CELLS" srazu=1 $OPTS > logs/walk.log 2>&1 || true
           curl -s http://127.0.0.1:8888/__schet > logs/schet.json; grep -c "" logs/walk.log
       - name: Pack
         if: always()
