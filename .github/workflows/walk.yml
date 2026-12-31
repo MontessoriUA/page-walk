@@ -50,10 +50,10 @@ jobs:
           mkdir -p logs && sudo safaridriver --enable && (nohup safaridriver -p 4444 > logs/safari.log 2>&1 &) ; (nohup "$CHROMEWEBDRIVER/chromedriver" --port=4445 > logs/chrome.log 2>&1 &) ; sleep 2
       - name: Walk
         run: |
-          case "$OPTS" in istorija*) export MC_ZHURNAL=1;; esac
+          PROG="${OPTS%% *}"; [ -n "$PROG" ] && [ -f "progon/$PROG.js" ] && export MC_ZHURNAL=1 || PROG=""
           mkdir -p out logs; (MC_PAPKA="$PWD/copy" MC_BS_PORT=8888 nohup node bs/most_bs.js > logs/most.log 2>&1 &); sleep 2
           export MC_OUT="$PWD/out" MC_HUB=1
-          if [ -n "$MC_ZHURNAL" ]; then node progon/istorija.js "$CELL" "$PAGES" > logs/walk.log 2>&1 || true; else
+          if [ -n "$PROG" ]; then node "progon/$PROG.js" "$CELL" "$PAGES" > logs/walk.log 2>&1 || true; else
           node progon/progon.js "$CELL" "$PAGES" "kletki=$CELLS" srazu=1 $OPTS > logs/walk.log 2>&1 || true
           fi
           curl -s http://127.0.0.1:8888/__schet > logs/schet.json; grep -c "" logs/walk.log
