@@ -12,4 +12,6 @@ echo "system $VER, $TIP"
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 UDID=$(xcrun simctl create walk "$TIP" "$RT"); xcrun simctl boot "$UDID"; open -a Simulator --args -CurrentDeviceUDID "$UDID" || true
 xcrun simctl bootstatus "$UDID" -b > /dev/null; echo "ready"
+# Xcode 27: окна Simulator больше нет, вместо него DeviceHub. Appium окна не видит и перезапускает телефон, это две минуты и частый отказ — работаем без окна (31.12.2026)
+if [ -d "$(xcode-select -p)/../Applications/DeviceHub.app" ]; then echo "MC_BEZ_OKNA=1" >> "$GITHUB_ENV"; echo "no window"; fi
 echo "MC_UDID=$UDID" >> "$GITHUB_ENV"; echo "MC_OS=$VER" >> "$GITHUB_ENV"
