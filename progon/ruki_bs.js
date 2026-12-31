@@ -37,3 +37,4 @@ module.exports = async function (k, { met, nazv }) {
     zakryt: async (ok, t) => { if (ok !== undefined) await js(new Function('return 1')).catch(() => 0); if (!SVOJ) try { await wd('POST', S + '/execute/sync', { script: 'browserstack_executor: ' + JSON.stringify({ action: 'setSessionStatus', arguments: { status: ok ? 'passed' : 'failed', reason: String(t || '').slice(0, 250) } }), args: [] }); } catch (e) { } await wd('DELETE', S).catch(() => 0); },
   };
 };
+module.exports.perezagruzit = () => { if (process.env.MC_UDID) perezagruzit(); };
