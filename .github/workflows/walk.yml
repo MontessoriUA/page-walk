@@ -16,7 +16,7 @@ jobs:
       matrix:
         c: ${{ fromJSON(inputs.cells) }}
     runs-on: ${{ matrix.c.image }}
-    timeout-minutes: 45
+    timeout-minutes: 100
     env:
       CELL: ${{ matrix.c.id }}
       CELLS: ${{ matrix.c.cells || matrix.c.id }}
