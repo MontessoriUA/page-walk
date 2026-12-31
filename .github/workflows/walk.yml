@@ -1,0 +1,67 @@
+name: walk
+on:
+  workflow_dispatch:
+    inputs:
+      copy: { description: release with the encrypted copy of the pages, required: true, type: string }
+      cells: { description: 'JSON list: id, image, type, os', required: true, type: string }
+      pages: { description: comma separated paths, required: true, type: string }
+      opts: { description: extra options, required: false, type: string, default: '' }
+permissions:
+  contents: read
+jobs:
+  walk:
+    name: ${{ matrix.c.id }}
+    strategy:
+      fail-fast: false
+      matrix:
+        c: ${{ fromJSON(inputs.cells) }}
+    runs-on: ${{ matrix.c.image }}
+    timeout-minutes: 45
+    env:
+      CELL: ${{ matrix.c.id }}
+      TYPE: ${{ matrix.c.type }}
+      OSV: ${{ matrix.c.os }}
+      COPY: ${{ inputs.copy }}
+      PAGES: ${{ inputs.pages }}
+      OPTS: ${{ inputs.opts }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy of the pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ secrets.COPY_KEY }}
+        run: |
+          gh release download "$COPY" -p copy.enc -R "$GITHUB_REPOSITORY"
+          node sim/zamok.js otperet copy.enc copy.tgz && tar xzf copy.tgz && ls copy | wc -l
+      - name: Driver for the simulator
+        if: matrix.c.type != 'mac'
+        run: |
+          mkdir -p logs && npm install -g appium > logs/npm.log 2>&1 && appium driver install xcuitest >> logs/npm.log 2>&1
+          (appium driver run xcuitest download-wda-sim --platform=ios --outdir="$RUNNER_TEMP/wda" > logs/wda.log 2>&1 || true)
+          APP=$(find "$RUNNER_TEMP/wda" -name "WebDriverAgentRunner-Runner.app" -maxdepth 4 2>/dev/null | head -1); echo "wda: ${APP:+ready}"; [ -n "$APP" ] && echo "MC_WDA=$APP" >> "$GITHUB_ENV" || true
+          nohup appium --port 4723 --log-level info > logs/appium.log 2>&1 &
+      - name: Simulator
+        if: matrix.c.type != 'mac'
+        run: bash sim/iphone.sh
+      - name: Safari and Chrome on this Mac
+        if: matrix.c.type == 'mac'
+        run: |
+          mkdir -p logs && sudo safaridriver --enable && (nohup safaridriver -p 4444 > logs/safari.log 2>&1 &) ; (nohup chromedriver --port=4445 > logs/chrome.log 2>&1 &) ; sleep 2
+      - name: Walk
+        run: |
+          mkdir -p out logs; (MC_PAPKA="$PWD/copy" MC_BS_PORT=8888 nohup node bs/most_bs.js > logs/most.log 2>&1 &); sleep 2
+          export MC_OUT="$PWD/out"; if [ "$TYPE" = mac ]; then case "$CELL" in *c) export MC_HUB=http://127.0.0.1:4445;; *) export MC_HUB=http://127.0.0.1:4444;; esac; else export MC_HUB=http://127.0.0.1:4723; fi
+          node progon/progon.js "$CELL" "$PAGES" "kletki=$CELL" $OPTS > logs/walk.log 2>&1 || true
+          curl -s http://127.0.0.1:8888/__schet > logs/schet.json; grep -c "" logs/walk.log
+      - name: Pack
+        if: always()
+        env:
+          KEY: ${{ secrets.COPY_KEY }}
+        run: tar czf result.tgz out logs && node sim/zamok.js zaperet result.tgz result.enc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.c.id }}
+          path: result.enc
+          retention-days: 1
+          compression-level: 0

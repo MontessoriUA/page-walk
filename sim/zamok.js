@@ -1,0 +1,5 @@
+const fs = require('fs'), crypto = require('crypto'), { pipeline } = require('stream/promises'), [chto, iz, v] = process.argv.slice(2), K = crypto.createHash('sha256').update(String(process.env.KEY || '').trim()).digest();
+(async () => { if (!process.env.KEY) throw new Error('нет ключа');
+  if (chto === 'zaperet') { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', K, iv), o = fs.createWriteStream(v); o.write(iv); await pipeline(fs.createReadStream(iz), c, o, { end: false }); await new Promise(r => o.end(c.getAuthTag(), r)); }
+  else { const n = fs.statSync(iz).size, f = fs.openSync(iz, 'r'), iv = Buffer.alloc(12), tag = Buffer.alloc(16); fs.readSync(f, iv, 0, 12, 0); fs.readSync(f, tag, 0, 16, n - 16); fs.closeSync(f); const d = crypto.createDecipheriv('aes-256-gcm', K, iv); d.setAuthTag(tag); await pipeline(fs.createReadStream(iz, { start: 12, end: n - 17 }), d, fs.createWriteStream(v)); }
+  console.log(chto, fs.statSync(v).size); })().catch(e => { console.error('СТОП', e.message); process.exit(1); });

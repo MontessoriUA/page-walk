@@ -1,0 +1,15 @@
+# Виртуальный iPhone или iPad нужной модели и версии системы: TYPE — «iPhone 15», OSV — 26
+set -e
+read RT VER TIP <<< "$(python3 - <<'PY'
+import json, os, subprocess
+j = lambda *a: json.loads(subprocess.check_output(['xcrun', 'simctl', 'list', *a, '-j']))
+v = os.environ['OSV']; r = [x for x in j('runtimes')['runtimes'] if x.get('isAvailable') and '.iOS-' in x['identifier'] and (x['version'] == v or x['version'].startswith(v + '.'))]
+r.sort(key=lambda x: [int(n) for n in x['version'].split('.')]); t = [d['identifier'] for d in j('devicetypes')['devicetypes'] if d['name'] == os.environ['TYPE']]
+print(r[-1]['identifier'], r[-1]['version'], t[0])
+PY
+)"
+echo "system $VER, $TIP"
+defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+UDID=$(xcrun simctl create walk "$TIP" "$RT"); xcrun simctl boot "$UDID"; open -a Simulator --args -CurrentDeviceUDID "$UDID" || true
+xcrun simctl bootstatus "$UDID" -b > /dev/null; echo "ready"
+echo "MC_UDID=$UDID" >> "$GITHUB_ENV"; echo "MC_OS=$VER" >> "$GITHUB_ENV"

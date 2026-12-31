@@ -1,0 +1,609 @@
+{
+"widths": [
+[
+"phone",
+"маленький телефон",
+320,
+359
+],
+[
+"phone",
+"телефон",
+360,
+402
+],
+[
+"phone",
+"крупный телефон",
+403,
+575
+],
+[
+"tablet",
+"малый планшет",
+576,
+767
+],
+[
+"tablet",
+"планшет стоя",
+768,
+991
+],
+[
+"tablet",
+"планшет лежа",
+992,
+1199
+],
+[
+"computer",
+"ноутбук",
+1200,
+1399
+],
+[
+"computer",
+"большой ноутбук",
+1400,
+1599
+],
+[
+"computer",
+"настольный",
+1600,
+1999
+],
+[
+"computer",
+"большой экран",
+2000,
+null
+]
+],
+"browsers": [
+[
+"Android",
+"Chrome",
+100
+],
+[
+"Android",
+"Samsung",
+200
+],
+[
+"iOS",
+"Safari",
+300
+],
+[
+"iOS",
+"Chrome",
+400
+],
+[
+"Приложения",
+"Instagram, Facebook",
+500
+],
+[
+"Windows",
+"Chrome",
+600
+],
+[
+"Windows",
+"Edge",
+700
+],
+[
+"Windows",
+"Firefox",
+800
+],
+[
+"macOS",
+"Safari",
+900
+],
+[
+"macOS",
+"Chrome",
+1000
+]
+],
+"cells": [
+[
+320,
+"Android",
+"Chrome",
+"sample",
+"Виртуальный телефон",
+null,
+320,
+712
+],
+[
+320,
+"iOS",
+"Safari",
+"sample",
+"Виртуальный телефон",
+null,
+320,
+693
+],
+[
+320,
+"Windows",
+"Chrome",
+"resize",
+"Компьютер",
+null,
+null,
+null
+],
+[
+360,
+"Android",
+"Chrome",
+"full",
+"Galaxy S25",
+null,
+360,
+780
+],
+[
+360,
+"Android",
+"Samsung",
+"sample",
+"Galaxy S25",
+null,
+360,
+780
+],
+[
+360,
+"iOS",
+"Safari",
+"full",
+"iPhone 15",
+"iOS 26",
+393,
+852
+],
+[
+360,
+"iOS",
+"Safari",
+"full",
+"iPhone 14",
+"iOS 18",
+390,
+844
+],
+[
+360,
+"iOS",
+"Chrome",
+"sample",
+"iPhone 18 Pro",
+"iOS 27",
+402,
+874
+],
+[
+360,
+"Приложения",
+"Instagram, Facebook",
+"sample",
+"Виртуальный телефон",
+"Android",
+360,
+780
+],
+[
+360,
+"Windows",
+"Chrome",
+"resize",
+"Компьютер",
+null,
+null,
+null
+],
+[
+403,
+"Android",
+"Chrome",
+"full",
+"Pixel 8",
+null,
+412,
+915
+],
+[
+403,
+"iOS",
+"Safari",
+"full",
+"iPhone 15 Pro Max",
+"iOS 26",
+430,
+932
+],
+[
+403,
+"iOS",
+"Safari",
+"full",
+"iPhone 16 Pro Max",
+"iOS 18",
+440,
+956
+],
+[
+403,
+"Приложения",
+"Instagram, Facebook",
+"sample",
+"Виртуальный телефон",
+"iOS",
+414,
+896
+],
+[
+403,
+"Windows",
+"Chrome",
+"resize",
+"Компьютер",
+null,
+null,
+null
+],
+[
+576,
+"Windows",
+"Chrome",
+"resize",
+"Компьютер",
+null,
+null,
+null
+],
+[
+768,
+"Android",
+"Chrome",
+"sample",
+"Galaxy Tab A9+",
+null,
+800,
+1280
+],
+[
+768,
+"iOS",
+"Safari",
+"full",
+"iPad Air 5",
+"iPadOS 26",
+820,
+1180
+],
+[
+768,
+"Windows",
+"Chrome",
+"resize",
+"Компьютер",
+null,
+null,
+null
+],
+[
+992,
+"iOS",
+"Safari",
+"full",
+"iPad 10",
+"iPadOS 27",
+1180,
+820
+],
+[
+992,
+"Windows",
+"Chrome",
+"resize",
+"Компьютер",
+null,
+null,
+null
+],
+[
+1200,
+"Windows",
+"Chrome",
+"full",
+"Компьютер",
+null,
+1366,
+768
+],
+[
+1200,
+"Windows",
+"Edge",
+"sample",
+"Компьютер",
+null,
+1280,
+720
+],
+[
+1400,
+"Windows",
+"Chrome",
+"full",
+"Компьютер",
+null,
+1536,
+864
+],
+[
+1400,
+"Windows",
+"Edge",
+"sample",
+"Компьютер",
+null,
+1536,
+864
+],
+[
+1400,
+"Windows",
+"Firefox",
+"sample",
+"Компьютер",
+null,
+1536,
+864
+],
+[
+1400,
+"macOS",
+"Safari",
+"full",
+"Mac",
+null,
+1440,
+900
+],
+[
+1400,
+"macOS",
+"Chrome",
+"sample",
+"Mac",
+null,
+1440,
+900
+],
+[
+1600,
+"Windows",
+"Chrome",
+"full",
+"Компьютер",
+null,
+1920,
+1080
+],
+[
+1600,
+"Windows",
+"Edge",
+"sample",
+"Компьютер",
+null,
+1920,
+1080
+],
+[
+1600,
+"Windows",
+"Firefox",
+"sample",
+"Компьютер",
+null,
+1920,
+1080
+],
+[
+1600,
+"macOS",
+"Safari",
+"sample",
+"Mac",
+null,
+1728,
+1117
+],
+[
+1600,
+"macOS",
+"Chrome",
+"sample",
+"Mac",
+null,
+1920,
+1080
+],
+[
+2000,
+"Windows",
+"Chrome",
+"sample",
+"Компьютер",
+null,
+2560,
+1440
+]
+],
+"items": [
+[
+"cross",
+"zoom",
+"Масштаб и крупный текст",
+"Масштаб 125 и 150 %, текст крупнее до 200 %. Все помещается и нажимается",
+100
+],
+[
+"cross",
+"tab",
+"Клавиша Tab",
+"Клавиша Tab. Доходит до каждой кнопки, видно, где стоишь, и под открытое окно не уходит. Esc закрывает окно",
+200
+],
+[
+"cross",
+"dark",
+"Темная тема",
+"Темная тема телефона. Буквы, значки, рамки и подсказки полей видны",
+300
+],
+[
+"cross",
+"errors",
+"Ошибки в формах",
+"Ошибки в формах: пустая, неверная, оборвалась связь, страна не определилась. Понятно, что не так. Введенное осталось, кнопка на месте",
+400
+],
+[
+"cross",
+"rotate",
+"Поворот экрана",
+"Поворот телефона и планшета. В низком экране окна листаются, крестик и кнопка отправки доступны, введенное осталось",
+500
+],
+[
+"cross",
+"long",
+"Длинные тексты",
+"Длинные тексты. Самая длинная фамилия, название и цена не рвут карточки и кнопки. Слов на чужом языке нет",
+600
+],
+[
+"cross",
+"slow",
+"Медленная сеть, пустые места",
+"Медленная сеть и пустые места. Место под картинками занято, ничего не прыгает. Нет отзывов или фото — нет и дыры",
+700
+],
+[
+"cross",
+"low",
+"Низкое окно",
+"Низкое окно, 1366 × 630. «Ваш заказ» и главная кнопка видны целиком",
+800
+],
+[
+"cross",
+"money",
+"Валюты",
+"Валюты: на страницах с ценами переключаем доллар, евро и гривну. Цены, «Ваш заказ» и сумма в банке — в выбранной валюте, самая длинная цена помещается. Вернулись на сайт — валюта та же",
+900
+],
+[
+"night",
+"links",
+"Ссылки",
+"Каждая ведет на живую страницу того же языка",
+1100
+],
+[
+"night",
+"contacts",
+"Мессенджеры и телефон",
+"Телефон, мессенджеры и соцсети ведут туда же, что записано в «Контактах»",
+1200
+],
+[
+"night",
+"langs",
+"Языки и hreflang",
+"Кнопка языка и hreflang ведут на перевод этой же страницы",
+1300
+],
+[
+"night",
+"head",
+"Title, Description, разметка",
+"Title, Description и разметка для Google есть и записаны верно",
+1400
+],
+[
+"night",
+"headings",
+"Заголовки",
+"H1 один и не пустой, остальные идут по порядку",
+1500
+],
+[
+"night",
+"images",
+"Картинки",
+"Файлы на месте, описания есть",
+1600
+],
+[
+"night",
+"server",
+"Ошибки сервера",
+"Страница открывается, текста ошибок на ней нет",
+1700
+],
+[
+"night",
+"values",
+"Цены и имена",
+"Цены равны базе, вместо имени или цены не осталась вставка",
+1800
+],
+[
+"night",
+"https",
+"Безопасное соединение",
+"Вся страница по HTTPS",
+1900
+],
+[
+"night",
+"private",
+"Личные данные",
+"Ключей и личных данных в коде нет",
+2000
+],
+[
+"lighthouse",
+"lighthouse",
+"Lighthouse",
+"Скорость — от 90, специальные возможности, рекомендации и SEO — 100, и ни одна не ниже, чем у прежнего кода",
+2200
+]
+],
+"create": {
+"mc_check_widths": "CREATE TABLE mc_check_widths (check_width_id int unsigned NOT NULL AUTO_INCREMENT COMMENT 'id ширины экрана', check_width_status enum('L','F') NOT NULL DEFAULT 'L' COMMENT 'Статус ширины экрана (L или F)', check_width_device enum('phone','tablet','computer') NOT NULL COMMENT 'Вид устройства: телефон, планшет, компьютер', check_width_name varchar(50) NOT NULL COMMENT 'Название ширины экрана', check_width_from smallint unsigned NOT NULL COMMENT 'Ширина экрана от', check_width_to smallint unsigned DEFAULT NULL COMMENT 'Ширина экрана до', check_width_note varchar(255) DEFAULT NULL COMMENT 'Примечание', PRIMARY KEY (check_width_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Таблица ширин экрана: строки матрицы проверки.'",
+"mc_check_browsers": "CREATE TABLE mc_check_browsers (check_browser_id int unsigned NOT NULL AUTO_INCREMENT COMMENT 'id браузера', check_browser_status enum('L','F') NOT NULL DEFAULT 'L' COMMENT 'Статус браузера (L или F)', check_browser_system varchar(20) NOT NULL COMMENT 'Система: Android, iOS, приложения, Windows, macOS', check_browser_name varchar(50) NOT NULL COMMENT 'Название браузера', check_browser_sort_order smallint unsigned NOT NULL COMMENT 'Порядок сортировки браузеров', check_browser_note varchar(255) DEFAULT NULL COMMENT 'Примечание', PRIMARY KEY (check_browser_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Таблица браузеров: столбцы матрицы проверки.'",
+"mc_check_cells": "CREATE TABLE mc_check_cells (check_cell_id int unsigned NOT NULL AUTO_INCREMENT COMMENT 'id ячейки матрицы', check_cell_status enum('L','F') NOT NULL DEFAULT 'L' COMMENT 'Статус ячейки матрицы (L или F)', check_width_id int unsigned NOT NULL COMMENT 'id ширины экрана', check_browser_id int unsigned NOT NULL COMMENT 'id браузера', check_cell_depth enum('full','sample','resize') NOT NULL COMMENT 'Глубина прогона: полный, выборочный, ресайз', check_cell_device varchar(50) DEFAULT NULL COMMENT 'Устройство', check_cell_os varchar(20) DEFAULT NULL COMMENT 'Версия системы', check_cell_width smallint unsigned DEFAULT NULL COMMENT 'Ширина экрана устройства', check_cell_height smallint unsigned DEFAULT NULL COMMENT 'Высота экрана устройства', check_cell_note varchar(255) DEFAULT NULL COMMENT 'Примечание', PRIMARY KEY (check_cell_id), KEY check_width_id (check_width_id), KEY check_browser_id (check_browser_id), CONSTRAINT mc_check_cells_ibfk_1 FOREIGN KEY (check_width_id) REFERENCES mc_check_widths (check_width_id), CONSTRAINT mc_check_cells_ibfk_2 FOREIGN KEY (check_browser_id) REFERENCES mc_check_browsers (check_browser_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Таблица ячеек матрицы проверки: на какой ширине, в каком браузере и как глубоко проверяем.'",
+"mc_check_items": "CREATE TABLE mc_check_items (check_item_id int unsigned NOT NULL AUTO_INCREMENT COMMENT 'id проверки', check_item_status enum('L','F') NOT NULL DEFAULT 'L' COMMENT 'Статус проверки (L или F)', check_item_kind enum('cross','night','lighthouse') NOT NULL COMMENT 'Вид проверки: сквозная, ночная, Lighthouse', check_item_key varchar(20) NOT NULL COMMENT 'Ключ проверки', check_item_name varchar(255) NOT NULL COMMENT 'Название проверки', check_item_pass varchar(500) NOT NULL COMMENT 'Условие, при котором проверка пройдена', check_item_sort_order smallint unsigned NOT NULL COMMENT 'Порядок сортировки проверок', check_item_note varchar(255) DEFAULT NULL COMMENT 'Примечание', PRIMARY KEY (check_item_id), UNIQUE KEY check_item_key (check_item_key)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Таблица проверок вне матрицы: сквозные, ночные, Lighthouse.'",
+"mc_page_checks": "CREATE TABLE mc_page_checks (page_check_id int unsigned NOT NULL AUTO_INCREMENT COMMENT 'id прогона', page_check_status enum('done','stop','none') NOT NULL COMMENT 'Состояние прогона: закончен, остановлен, выложено без прогона', page_template_id int unsigned NOT NULL COMMENT 'id шаблона страницы', page_block_id int unsigned DEFAULT NULL COMMENT 'id блока страницы, если проверяли один блок', page_check_by varchar(20) DEFAULT NULL COMMENT 'Проверяющий', page_check_started_at datetime DEFAULT NULL COMMENT 'Дата и время начала прогона (UTC)', page_check_finished_at datetime DEFAULT NULL COMMENT 'Дата и время конца прогона (UTC)', page_check_released_at datetime DEFAULT NULL COMMENT 'Дата и время выкладки (UTC)', page_check_returned_at datetime DEFAULT NULL COMMENT 'Дата и время возврата прежнего кода (UTC)', page_check_code char(40) NOT NULL COMMENT 'Отпечаток кода сайта, на котором шел прогон', page_check_rules varchar(10) NOT NULL COMMENT 'Версия регламента', page_check_report char(64) DEFAULT NULL COMMENT 'Отпечаток файла отчета', page_check_note varchar(255) DEFAULT NULL COMMENT 'Примечание', PRIMARY KEY (page_check_id), UNIQUE KEY page_template_id (page_template_id, page_check_started_at), KEY page_block_id (page_block_id), CONSTRAINT mc_page_checks_ibfk_1 FOREIGN KEY (page_template_id) REFERENCES mc_page_templates (page_template_id), CONSTRAINT mc_page_checks_ibfk_2 FOREIGN KEY (page_block_id) REFERENCES mc_page_blocks (page_block_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Таблица прогонов: какой вид страницы, когда и на каком коде проверен.'",
+"mc_page_check_results": "CREATE TABLE mc_page_check_results (page_check_result_id int unsigned NOT NULL AUTO_INCREMENT COMMENT 'id результата прогона', page_check_result_status enum('passed','failed','blocked','skipped') NOT NULL COMMENT 'Результат: пройдено, ошибка, не смогли проверить, не проверяли', page_check_id int unsigned NOT NULL COMMENT 'id прогона', lang char(2) NOT NULL COMMENT 'Язык версии страницы', check_cell_id int unsigned DEFAULT NULL COMMENT 'id ячейки матрицы', check_item_id int unsigned DEFAULT NULL COMMENT 'id проверки', page_check_result_url varchar(255) DEFAULT NULL COMMENT 'Адрес страницы, на которой проходили', page_check_result_at datetime DEFAULT NULL COMMENT 'Дата и время прохода (UTC)', page_check_result_device varchar(50) DEFAULT NULL COMMENT 'Устройство', page_check_result_os varchar(20) DEFAULT NULL COMMENT 'Версия системы', page_check_result_browser varchar(50) DEFAULT NULL COMMENT 'Версия браузера', page_check_result_width smallint unsigned DEFAULT NULL COMMENT 'Ширина окна страницы', page_check_result_height smallint unsigned DEFAULT NULL COMMENT 'Высота окна страницы', page_check_result_shot varchar(255) DEFAULT NULL COMMENT 'Ссылка на снимки', page_check_result_note varchar(255) DEFAULT NULL COMMENT 'Примечание', PRIMARY KEY (page_check_result_id), UNIQUE KEY page_check_id (page_check_id, check_cell_id, lang), UNIQUE KEY page_check_id_2 (page_check_id, check_item_id, lang), KEY check_cell_id (check_cell_id), KEY check_item_id (check_item_id), CONSTRAINT mc_page_check_results_ibfk_1 FOREIGN KEY (page_check_id) REFERENCES mc_page_checks (page_check_id), CONSTRAINT mc_page_check_results_ibfk_2 FOREIGN KEY (check_cell_id) REFERENCES mc_check_cells (check_cell_id), CONSTRAINT mc_page_check_results_ibfk_3 FOREIGN KEY (check_item_id) REFERENCES mc_check_items (check_item_id), CONSTRAINT mc_page_check_results_one CHECK ((check_cell_id IS NULL) <> (check_item_id IS NULL))) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Таблица результатов прогонов: одна ячейка матрицы или одна сквозная проверка на одном языке.'",
+"mc_page_scores": "CREATE TABLE mc_page_scores (page_score_id int unsigned NOT NULL AUTO_INCREMENT COMMENT 'id оценки Lighthouse', page_key varchar(50) NOT NULL COMMENT 'Ключ страницы в таблице индексации', lang char(2) NOT NULL COMMENT 'Язык версии страницы', page_check_id int unsigned DEFAULT NULL COMMENT 'id прогона, если меряли перед выкладкой', page_score_device enum('phone','computer') NOT NULL COMMENT 'Устройство: телефон, компьютер', page_score_performance tinyint unsigned NOT NULL COMMENT 'Скорость, баллы от 0 до 100', page_score_accessibility tinyint unsigned NOT NULL COMMENT 'Специальные возможности, баллы от 0 до 100', page_score_practices tinyint unsigned NOT NULL COMMENT 'Рекомендации, баллы от 0 до 100', page_score_seo tinyint unsigned NOT NULL COMMENT 'SEO, баллы от 0 до 100', page_score_lcp smallint unsigned NOT NULL COMMENT 'Когда появилось главное на экране (мс)', page_score_cls decimal(5,3) unsigned NOT NULL COMMENT 'Сдвиг страницы при загрузке', page_score_tbt smallint unsigned NOT NULL COMMENT 'Задержка нажатий при загрузке (мс)', page_score_at datetime NOT NULL COMMENT 'Дата и время замера (UTC)', page_score_note varchar(255) DEFAULT NULL COMMENT 'Примечание', PRIMARY KEY (page_score_id), UNIQUE KEY page_key (page_key, lang, page_score_device, page_score_at), KEY page_check_id (page_check_id), CONSTRAINT mc_page_scores_ibfk_1 FOREIGN KEY (page_key, lang) REFERENCES mc_page_index (page_key, lang) ON DELETE CASCADE ON UPDATE CASCADE, CONSTRAINT mc_page_scores_ibfk_2 FOREIGN KEY (page_check_id) REFERENCES mc_page_checks (page_check_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Таблица оценок Lighthouse: какая страница, на каком устройстве, когда и сколько баллов.'"
+}
+}
