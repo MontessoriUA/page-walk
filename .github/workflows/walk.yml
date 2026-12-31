@@ -54,7 +54,7 @@ jobs:
           mkdir -p out logs; (MC_PAPKA="$PWD/copy" MC_BS_PORT=8888 nohup node bs/most_bs.js > logs/most.log 2>&1 &); sleep 2
           export MC_OUT="$PWD/out" MC_HUB=1
           if [ -n "$PROG" ]; then for p in $OPTS; do node "progon/$p.js" "$CELL" "$PAGES" >> logs/walk.log 2>&1 || true; done; else
-          node progon/progon.js "$CELL" "$PAGES" "kletki=$CELLS" srazu=1 $OPTS > logs/walk.log 2>&1 || true
+          i=0; IFS=";" read -ra SETS <<< "$PAGES"; for S in "${SETS[@]}"; do node progon/progon.js "$CELL.g$i" "$S" "kletki=$CELLS" srazu=1 $OPTS >> logs/walk.log 2>&1 || true; i=$((i+1)); done
           fi
           curl -s http://127.0.0.1:8888/__schet > logs/schet.json; grep -c "" logs/walk.log
       - name: Pack
