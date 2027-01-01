@@ -65,7 +65,7 @@ async function dolistat() {
 
 function zhurnal() {
   const J = window.__J = { ischez: [], sdvig: [], shrift: [], okno: [], vybor: [], cls: 0, kadr: 0 }, B = new Map(); let t0 = 0, sy = null, vb = null, VS = new Set(), shla = true, nach = 0, idet = true, prokT = -9; const lipk = e => { for (let q = e; q && q !== document.body; q = q.parentElement) if (getComputedStyle(q).position === 'sticky') return true; return false; }; const AN = [];
-  try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) J.cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch (e) { }
+  let okS = 0, okN = 0, okT = 0; try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) { if (okS && e.startTime - okT < 1000 && e.startTime - okN < 5000) okS += e.value; else { okS = e.value; okN = e.startTime; } okT = e.startTime; J.cls = Math.max(J.cls, okS); } }).observe({ type: 'layout-shift', buffered: true }); } catch (e) { }
   const nm = e => { const c = e.className && e.className.baseVal !== undefined ? e.className.baseVal : e.className; return e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (c ? '.' + String(c).trim().split(/\s+/).slice(0, 2).join('.') : ''); };
   const vid = e => { for (let q = e, i = 0; q && q !== document.body && i < 7; q = q.parentElement, i++) { const c = getComputedStyle(q); if (c.visibility === 'hidden' || +c.opacity < .05) return false; if (/hidden|clip/.test(c.overflowX + c.overflowY)) { const r = q.getBoundingClientRect(), k = e.getBoundingClientRect(); if (k.right <= r.left + 1 || k.left >= r.right - 1 || k.bottom <= r.top + 1 || k.top >= r.bottom - 1) return false; } } return true; };
   const dvizh = e => AN.some(s => s.some(t => t.contains(e)));
@@ -78,7 +78,7 @@ function zhurnal() {
     const vo = e => { const r = e.getBoundingClientRect(); return r.width > 4 && r.bottom > 0 && r.top < H && vid(e); }, im = e => nm(e) + ' «' + (e.textContent || e.value || '').trim().replace(/\s+/g, ' ').slice(0, 18) + '»';
     const v = new Set([...document.querySelectorAll('.active,.is-active,[aria-selected=true],[aria-current],input:checked')].filter(e => !e.matches('#link.content,#image,#text'))); if (vb && J.vybor.length < 20) { for (const e of vb) if (!v.has(e) && e.isConnected && vo(e)) J.vybor.push([Math.round(T), im(e), 'уже не выбрано']); for (const e of v) if (!vb.has(e) && VS.has(e) && vo(e)) J.vybor.push([Math.round(T), 'не было выбрано', im(e)]); } vb = v; VS = new Set(document.querySelectorAll('body *')); }
     if (T - nach < 12000) requestAnimationFrame(kadr); else idet = false; };
-  addEventListener('pageshow', e => { if (!e.persisted) return; for (const k of ['sdvig', 'shrift', 'okno', 'vybor', 'ischez']) J[k] = []; J.cls = 0; B.clear(); vb = null; sy = null; nach = performance.now(); if (!idet) { idet = true; requestAnimationFrame(kadr); } });
+  addEventListener('pageshow', e => { if (!e.persisted) return; for (const k of ['sdvig', 'shrift', 'okno', 'vybor', 'ischez']) J[k] = []; J.cls = 0; okS = 0; B.clear(); vb = null; sy = null; nach = performance.now(); if (!idet) { idet = true; requestAnimationFrame(kadr); } });
   requestAnimationFrame(kadr);
 }
 
