@@ -7,7 +7,7 @@ const zam = s => { for (const [a, b] of ADR) s = s.split(a).join(b).split(a.repl
 const adres = u => u.replace(/([?&](?:demo-order|form-student|form-teacher)=)[^&#]+/, '$1proba');
 async function otvet(q, o, sobrat) {
   const json = (x, t = 'application/json; charset=utf-8') => { const b = Buffer.from(JSON.stringify(x)); o.writeHead(200, { 'content-type': t, 'content-length': b.length, 'cache-control': 'no-store' }); o.end(b); return true; }, js = s => { o.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-store' }); o.end(s); return true; };
-  if (q.url.startsWith('/__kapcha.js')) return js(KAP); if (q.url.startsWith('/__bank.js')) return js(BANK);
+  if (q.url.startsWith('/__kapcha.js')) { const z = /mc_kapcha=(\d+)/.exec(q.headers.cookie || ''); await new Promise(r => setTimeout(r, z ? +z[1] : 700)); return js(KAP); } if (q.url.startsWith('/__bank.js')) return js(BANK);
   if (q.url.startsWith('/__zakazy')) { const k = (/[?&]k=([\w-]+)/.exec(q.url) || [])[1] || '', o1 = ZAK.filter(x => x.k === k); if (q.url.includes('otkaz')) otkaz.add(k); if (q.url.includes('snova')) ZAK = ZAK.filter(x => x.k !== k); return json(o1); }
   if (!q.url.startsWith('/submit_ajax.php')) { q.url = adres(q.url); return false; }
   const d = (/action=(\w+)/.exec(q.url) || [])[1], t = (await sobrat(q)).toString('utf8'); if (d === 'ipinfo') return json({ ok: true, data: { country: 'UA', timezone: 'Europe/Kyiv' } }); if (d === 'upload_file') return json({ ok: true, uploadedFile: { fileName: 'proba.pdf', originName: 'proba.pdf', userId: 900001 } }, 'text/html; charset=utf-8');
