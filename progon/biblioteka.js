@@ -33,7 +33,7 @@ module.exports = function () {
   const knopka = e => { const h = R(e).height; const z = zakrep(e); return h >= 36 && h <= 90 && (!z || z === sloj()) && !e.hasAttribute('aria-expanded') && !e.hasAttribute('data-bs-toggle'); };
   const podH1 = e => { const h = VH('h1')[0], k = e || C.glavnaya(); if (!h || !k || !(h.compareDocumentPosition(k) & 4)) return false; const z = VH('main h2,main h3,main h4').find(x => h.compareDocumentPosition(x) & 4); return !z || !!(k.compareDocumentPosition(z) & 4); };
   const forma = () => VH('#lessonButtonDisplay,#lessonButtonDisplayReview').find(e => !e.closest('[role=dialog],.mc-review-modal')) || null;
-  const vkladki = () => VH('[role=tab][data-bs-target]').filter(e => !e.closest('.tab-pane,[role=dialog],header,footer')).map(e => { const p = document.querySelector(e.dataset.bsTarget); return { i: N(e), id: e.id, ima: e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40), otkryta: e.classList.contains('active'), forma: !!(p && p.querySelector('#lessonButtonDisplay')) }; });
+  const vkladki = () => VH('[role=tab][data-bs-target]').filter(e => !e.closest('.tab-pane,[role=dialog],header,footer')).map(e => { const p = document.querySelector(e.dataset.bsTarget); return { i: N(e), id: e.id, ima: e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40), otkryta: e.classList.contains('active'), vForme: !!e.closest('form,.io-price__step'), forma: !!(p && p.querySelector('#lessonButtonDisplay')) }; });
   const C = {
     forma,
     menju: () => VH('.io-header__open-menu-btn,.n-hdr__burger,header [aria-controls*=menu],header button[aria-label*="меню" i],header button[aria-label*="menu" i],.io-header__burger').find(e => vOkne(e) && !ZAKR.test(e.getAttribute('aria-label') || '')),
