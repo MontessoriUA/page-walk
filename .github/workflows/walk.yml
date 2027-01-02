@@ -47,8 +47,8 @@ jobs:
           case "$CELLS" in *s25s*|*app360*) node node_modules/pw153/cli.js install chromium 2>&1 | grep -v "%" | tail -2;; esac
       - name: Walk
         run: |
-          mkdir -p out logs; (MC_PAPKA="$PWD/copy" MC_BS_PORT=8888 nohup node bs/most_bs.js > logs/most.log 2>&1 &); sleep 3
-          export MC_OUT="$PWD/out"; t=$SECONDS
+          mkdir -p out logs; HERE=$(pwd -W); (MC_PAPKA="$HERE/copy" MC_BS_PORT=8888 nohup node bs/most_bs.js > logs/most.log 2>&1 &); sleep 3
+          export MC_OUT="$HERE/out"; t=$SECONDS; curl -s -o /dev/null -w "bridge %{http_code}\n" "http://127.0.0.1:8888${PAGES%%,*}"
           if [ "$PROG" = progon ]; then node progon/progon.js "$CELL.g$GROUP" "$PAGES" "kletki=$CELLS" $OPTS >> logs/walk.log 2>&1 || true; else node "progon/$PROG.js" $OPTS >> logs/walk.log 2>&1 || true; fi
           curl -s http://127.0.0.1:8888/__schet > logs/schet.json; echo "lines $(grep -c "" logs/walk.log), seconds $((SECONDS - t))"; ls out
       - name: Pack
