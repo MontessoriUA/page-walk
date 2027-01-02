@@ -1,0 +1,19 @@
+const { vkladka } = require('../brauzery.js'), son = ms => new Promise(r => setTimeout(r, ms));
+const zlib = require('zlib'), podpis = (f, t) => { const fs = require('fs'), b = fs.readFileSync(f), d = Buffer.concat([Buffer.from('tEXtComment\0'), Buffer.from(t, 'latin1')]), n = Buffer.alloc(4), c = Buffer.alloc(4); n.writeUInt32BE(d.length - 4); c.writeUInt32BE(zlib.crc32(d) >>> 0); const k = b.length - 12; fs.writeFileSync(f, Buffer.concat([b.subarray(0, k), n, d, c, b.subarray(k)])); };
+module.exports = async function (k) {
+  const st = { id: k.id, dv: k.dv, w: k.w, h: k.h, dpr: k.dpr || 1, mob: !!k.mob, ua: k.ua }, t0 = Date.now(), c = await vkladka(st, k.lang ? { locale: k.lang } : {}), p = await c.newPage(); const wk = /^wk/.test(k.dv), ff = k.dv === 'ff'; let cdp = null;
+  if (st.mob && !wk && !ff) cdp = await c.newCDPSession(p);
+  return {
+    vid: 'pw', ios: process.env.MC_IOS === '1', mac: false, and: false, tel: st.mob, id: '', otkryto: Date.now() - t0, ssylka: null, versija: k.os || '', brVersija: c.browser().version(), kodeki: !/^(cr138|wk)/.test(k.dv), palecNast: !!cdp, p,
+    js: async (f, ...a) => p.evaluate(`(${f})(...${JSON.stringify(a)})`),
+    otkryt: u => p.goto(u, { waitUntil: 'load', timeout: 30000 }), nazad: () => p.goBack({ waitUntil: 'commit', timeout: 20000 }), obnovit: () => p.reload({ waitUntil: 'load', timeout: 20000 }), gde: async () => p.url(),
+    nazhat: async (x, y) => { if (process.env.MC_TERJAT && Math.random() < +process.env.MC_TERJAT) return void await p.evaluate(([x, y]) => { let e = document.elementFromPoint(x, y); while (e && e.tagName === 'IFRAME' && e.contentDocument) { const q = e.getBoundingClientRect(); x -= q.left; y -= q.top; e = e.contentDocument.elementFromPoint(x, y); } const W = e.ownerDocument.defaultView, t = new W.Touch({ identifier: 1, target: e, clientX: x, clientY: y }); for (let w = W; w; w = w.parent === w ? null : w.parent) { (w.__T || []).push('потеряно'); if (w.parent === w) break; } for (const n of ['touchstart', 'touchend']) e.dispatchEvent(new W.TouchEvent(n, { bubbles: true, changedTouches: [t], touches: n === 'touchstart' ? [t] : [] })); }, [x, y]); if (st.mob) await p.touchscreen.tap(x, y); else await p.mouse.click(x, y); },
+    palec: async (x1, y1, x2, y2, ms = 260) => {
+      if (cdp) { const n = 12, d = (t, x, y) => cdp.send('Input.dispatchTouchEvent', { type: t, touchPoints: t === 'touchEnd' ? [] : [{ x, y }] }); await d('touchStart', x1, y1); for (let i = 1; i <= n; i++) { await d('touchMove', x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n); await son(ms / n); } await d('touchEnd'); return; }
+      if (st.mob) return void await p.evaluate(([dx, dy, x, y]) => { let e = document.elementFromPoint(x, y); for (; Math.abs(dx) > Math.abs(dy) && e && !(/auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 4); e = e.parentElement); if (Math.abs(dx) > Math.abs(dy)) { if (e) e.scrollBy({ left: dx, behavior: 'instant' }); } else scrollBy({ top: dy, behavior: 'instant' }); }, [x1 - x2, y1 - y2, x1, y1]);
+      await p.mouse.move(x1, y1); await p.mouse.wheel(x1 - x2, y1 - y2);
+    },
+    pechatat: async t => { await p.keyboard.type(t, { delay: 20 }); }, povernut: async l => { await p.setViewportSize(l ? { width: st.h, height: st.w } : { width: st.w, height: st.h }); await son(400); }, okno: async () => 0,
+    snim: async f => { await p.screenshot({ path: f, scale: 'css', animations: 'disabled' });  podpis(f, `${k.gde} ${new Date().toISOString()}`.replace(/[^\x20-\x7e]/g, '')); }, ekran: async f => { await p.screenshot({ path: f, scale: 'css' }); }, vsya: async f => { await p.screenshot({ path: f, fullPage: true, scale: 'css', animations: 'disabled' }); podpis(f, `${k.gde} ${new Date().toISOString()}`.replace(/[^\x20-\x7e]/g, '')); return true; }, zakryt: async () => { await c.close(); },
+  };
+};

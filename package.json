@@ -1,0 +1,8 @@
+{
+  "name": "page-walk",
+  "private": true,
+  "dependencies": {
+    "@playwright/test": "1.65.2",
+    "pw153": "npm:playwright-core@1.53.2"
+  }
+}

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       copy: { description: release with the encrypted copy of the pages, required: true, type: string }
-      cells: { description: 'JSON list: id, image, type, os', required: true, type: string }
+      cells: { description: 'JSON list: id, image, cells, pages, g', required: true, type: string }
       pages: { description: comma separated paths, required: true, type: string }
       opts: { description: extra options, required: false, type: string, default: '' }
 permissions:
@@ -16,17 +16,23 @@ jobs:
       matrix:
         c: ${{ fromJSON(inputs.cells) }}
     runs-on: ${{ matrix.c.image }}
-    timeout-minutes: 100
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
     env:
       CELL: ${{ matrix.c.id }}
-      CELLS: ${{ matrix.c.cells || matrix.c.id }}
-      TYPE: ${{ matrix.c.type }}
-      OSV: ${{ matrix.c.os }}
+      CELLS: ${{ matrix.c.cells }}
+      GROUP: ${{ matrix.c.g || 0 }}
       COPY: ${{ inputs.copy }}
-      PAGES: ${{ inputs.pages }}
-      OPTS: ${{ inputs.opts }}
+      PAGES: ${{ matrix.c.pages || inputs.pages }}
+      OPTS: ${{ matrix.c.opts || inputs.opts }}
+      PROG: ${{ matrix.c.prog || 'progon' }}
+      MSYS_NO_PATHCONV: '1'
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
       - name: Copy of the pages
         env:
           GH_TOKEN: ${{ github.token }}
@@ -34,29 +40,17 @@ jobs:
         run: |
           gh release download "$COPY" -p copy.enc -R "$GITHUB_REPOSITORY"
           node sim/zamok.js otperet copy.enc copy.tgz && tar xzf copy.tgz && ls copy | wc -l
-      - name: Driver for the simulator
-        if: matrix.c.type != 'mac'
+      - name: Browsers
         run: |
-          mkdir -p logs && npm install -g appium > logs/npm.log 2>&1 && appium driver install xcuitest >> logs/npm.log 2>&1
-          (appium driver run xcuitest download-wda -- --kind=sim --platform=ios --outdir="$RUNNER_TEMP/wda" > logs/wda.log 2>&1 || true)
-          APP=$(find "$RUNNER_TEMP/wda" -maxdepth 5 -name "WebDriverAgentRunner-Runner.app" 2>/dev/null | head -1); echo "wda: ${APP:+ready}"; [ -n "$APP" ] && echo "MC_WDA=$APP" >> "$GITHUB_ENV" || true
-          nohup appium --port 4723 --log-level info > logs/appium.log 2>&1 &
-      - name: Simulator
-        if: matrix.c.type != 'mac'
-        run: bash sim/iphone.sh
-      - name: Safari and Chrome on this Mac
-        if: matrix.c.type == 'mac'
-        run: |
-          mkdir -p logs && sudo safaridriver --enable && (nohup safaridriver -p 4444 > logs/safari.log 2>&1 &) ; (nohup "$CHROMEWEBDRIVER/chromedriver" --port=4445 > logs/chrome.log 2>&1 &) ; sleep 2
+          mkdir -p logs && npm install --no-audit --no-fund > logs/npm.log 2>&1; tail -2 logs/npm.log
+          case "$CELLS" in *1536f*|*1920f*|*320i*|*app414*) npx playwright install firefox webkit 2>&1 | grep -v "%" | tail -3;; esac
+          case "$CELLS" in *s25s*|*app360*) node node_modules/pw153/cli.js install chromium 2>&1 | grep -v "%" | tail -2;; esac
       - name: Walk
         run: |
-          PROG="${OPTS%% *}"; [ -n "$PROG" ] && [ -f "progon/$PROG.js" ] && export MC_ZHURNAL=1 || PROG=""
-          mkdir -p out logs; (MC_PAPKA="$PWD/copy" MC_BS_PORT=8888 nohup node bs/most_bs.js > logs/most.log 2>&1 &); sleep 2
-          export MC_OUT="$PWD/out" MC_HUB=1
-          if [ -n "$PROG" ]; then for p in $OPTS; do node "progon/$p.js" "$CELL" "$PAGES" >> logs/walk.log 2>&1 || true; done; else
-          i=0; IFS=";" read -ra SETS <<< "$PAGES"; for S in "${SETS[@]}"; do node progon/progon.js "$CELL.g$i" "$S" "kletki=$CELLS" srazu=1 $OPTS >> logs/walk.log 2>&1 || true; i=$((i+1)); done
-          fi
-          curl -s http://127.0.0.1:8888/__schet > logs/schet.json; grep -c "" logs/walk.log
+          mkdir -p out logs; (MC_PAPKA="$PWD/copy" MC_BS_PORT=8888 nohup node bs/most_bs.js > logs/most.log 2>&1 &); sleep 3
+          export MC_OUT="$PWD/out"; t=$SECONDS
+          if [ "$PROG" = progon ]; then node progon/progon.js "$CELL.g$GROUP" "$PAGES" "kletki=$CELLS" $OPTS >> logs/walk.log 2>&1 || true; else node "progon/$PROG.js" $OPTS >> logs/walk.log 2>&1 || true; fi
+          curl -s http://127.0.0.1:8888/__schet > logs/schet.json; echo "lines $(grep -c "" logs/walk.log), seconds $((SECONDS - t))"; ls out
       - name: Pack
         if: always()
         env:
