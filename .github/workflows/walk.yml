@@ -45,6 +45,13 @@ jobs:
           mkdir -p logs && npm install --no-audit --no-fund > logs/npm.log 2>&1; tail -2 logs/npm.log
           case "$CELLS" in *1536f*|*1920f*|*320i*|*app414*) npx playwright install firefox webkit 2>&1 | grep -v "%" | tail -3;; esac
           case "$CELLS" in *s25s*|*app360*) node node_modules/pw153/cli.js install chromium 2>&1 | grep -v "%" | tail -2;; esac
+      - name: Media for the WebKit engine
+        if: contains(matrix.c.cells, '320i') || contains(matrix.c.cells, 'app414')
+        shell: pwsh
+        run: |
+          Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | Select-Object -ExpandProperty ProductName
+          try { Install-WindowsFeature Server-Media-Foundation | Format-Table Success, RestartNeeded, ExitCode } catch { Write-Host $_ }
+          foreach ($f in 'mf.dll','mfplat.dll','mfreadwrite.dll','evr.dll','msmpeg2vdec.dll') { "$f $(Test-Path "$env:SystemRoot\System32\$f")" }
       - name: Walk
         run: |
           mkdir -p out logs; HERE=$(pwd -W); (MC_PAPKA="$HERE/copy" MC_BS_PORT=8888 nohup node bs/most_bs.js > logs/most.log 2>&1 &); sleep 3
