@@ -45,8 +45,8 @@ jobs:
           mkdir -p logs && npm install --no-audit --no-fund > logs/npm.log 2>&1; tail -2 logs/npm.log
           case "$CELLS" in *1536f*|*1920f*|*320i*|*app414*) npx playwright install firefox webkit 2>&1 | grep -v "%" | tail -3;; esac
           case "$CELLS" in *s25s*|*app360*) node node_modules/pw153/cli.js install chromium 2>&1 | grep -v "%" | tail -2;; esac
-      - name: Media for the WebKit engine
-        if: contains(matrix.c.cells, '320i') || contains(matrix.c.cells, 'app414')
+      - name: Media for WebKit and Firefox
+        if: contains(matrix.c.cells, '320i') || contains(matrix.c.cells, 'app414') || contains(matrix.c.cells, '1536f') || contains(matrix.c.cells, '1920f')
         shell: pwsh
         run: |
           Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | Select-Object -ExpandProperty ProductName
@@ -61,6 +61,7 @@ jobs:
             resajz) node progon/resajz.js "$CELL.g$GROUP" "$PAGES" $OPTS >> logs/walk.log 2>&1 || true;;
             formy) node progon/formy.js "$CELLS" "$PAGES" >> logs/walk.log 2>&1 || true; mv out/formy "out/$CELL.g$GROUP" || true;;
           esac
+          node -e "const f=require('fs'),m=require('os').version();for(const d of f.readdirSync('out'))for(const n of f.readdirSync('out/'+d).filter(n=>n.endsWith('.json'))){const p='out/'+d+'/'+n,j=JSON.parse(f.readFileSync(p));if(j.yazyki)f.writeFileSync(p,JSON.stringify({...j,mashina:m},null,1))}" || true
           curl -s http://127.0.0.1:8888/__schet > logs/schet.json; echo "lines $(grep -c "" logs/walk.log), seconds $((SECONDS - t))"; ls out
       - name: Pack
         if: always()
